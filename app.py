@@ -1,4 +1,4 @@
-
+from streamlit_autorefresh import st_autorefresh
 import streamlit as st
 import pandas as pd
 import requests
@@ -17,7 +17,14 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="collapsed"
 )
+# ==========================================
+# AUTO REFRESH EVERY 15 SECONDS
+# ==========================================
 
+st_autorefresh(
+    interval=15_000,
+    key="smartaviator_refresh"
+)
 APP_VERSION = "5.0"
 BATCH_SIZE = 500
 MAX_HISTORY = 10000
